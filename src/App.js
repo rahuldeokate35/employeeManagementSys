@@ -1,24 +1,24 @@
-import logo from './logo.svg';
+import { Route, Routes } from 'react-router-dom';
+import Header from "./Pages/header/Header";
+import Dashboard from "./Pages/dashboard/Dashboard";
+import PostUser from './Pages/employeeTCS/PostUser';
+import User from './Pages/employeeTCS/User';
+import NoMatch from "./Pages/noMatch/NoMatch";
 import './App.css';
+import UpdateUser from './Pages/employeeTCS/UpdateUser';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/emp" element={<PostUser />} />
+        <Route path="/user" element={<User />}/>
+        <Route path='/update/:id' element={<UpdateUser/>}/>
+        <Route path="*" element={<NoMatch />} />
+      </Routes>
+    </>
   );
 }
 
